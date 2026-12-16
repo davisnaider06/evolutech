@@ -45,6 +45,7 @@ import {
   Star,
   TrendingUp,
   ShieldCheck,
+  Bot,
 } from 'lucide-react';
 
 interface NavItem {
@@ -92,6 +93,8 @@ const navItems: NavItem[] = [
   { icon: Scissors, label: 'Serviços', path: '/empresa/servicos', moduleCode: 'appointments', group: 'atendimento' },
   { icon: Gift, label: 'Fidelidade', path: '/empresa/fidelidade', moduleCode: 'loyalty', ownerOnly: true, group: 'atendimento' },
   { icon: Star, label: 'Avaliações', path: '/empresa/avaliacoes', moduleCode: 'appointments', group: 'atendimento' },
+  // Stella, a secretaria de WhatsApp da Opus. So aparece para quem contratou (modulo ligado por empresa).
+  { icon: Bot, label: 'Atendimento IA', path: '/empresa/atendimento-ia', moduleCode: 'atendimento_ia', ownerOnly: true, group: 'atendimento' },
   { icon: Repeat, label: 'Assinaturas', path: '/empresa/assinaturas', moduleCode: 'subscriptions', group: 'atendimento' },
   // So para o funcionario: o dono ja ve as pendencias no topo do Painel, e
   // menu curto e o que pede o dono que se perde com muita opcao.
