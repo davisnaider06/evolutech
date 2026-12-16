@@ -76,6 +76,7 @@ const Fidelidade = lazyTela(() => import("./pages/empresa/Fidelidade"));
 const Assinaturas = lazyTela(() => import("./pages/empresa/Assinaturas"));
 const Cursos = lazyTela(() => import("./pages/empresa/Cursos"));
 const Avaliacoes = lazyTela(() => import("./pages/empresa/Avaliacoes"));
+const AtendimentoIA = lazyTela(() => import("./pages/empresa/AtendimentoIA"));
 
 /** /cliente/:slug abre a escolha do horario, nao o login. */
 const PortaDoCliente = () => {
@@ -266,6 +267,15 @@ const App = () => (
                     element={
                       <ModuleGuard moduleCode="appointments">
                         <ServicosAgendamento />
+                      </ModuleGuard>
+                    }
+                  />
+                  {/* Stella (WhatsApp da Opus): so para empresa com o modulo atendimento_ia; o backend confere dono e modulo. */}
+                  <Route
+                    path="/empresa/atendimento-ia"
+                    element={
+                      <ModuleGuard moduleCode="atendimento_ia">
+                        <AtendimentoIA />
                       </ModuleGuard>
                     }
                   />

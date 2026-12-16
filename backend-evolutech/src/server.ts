@@ -23,6 +23,7 @@ import { subscriptionBillingService } from './services/subscription-billing.serv
 import { appointmentNotificationService } from './services/appointment-notification.service';
 import { resolveCorsOrigins, isProduction } from './config/secrets';
 import { securityHeaders, apiRateLimit } from './middlewares/security.middleware';
+import { atendimentoIaRoutes, integracoesOpusRoutes } from './routes/opus.routes';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -107,8 +108,11 @@ app.use('/api', apiRateLimit);
 app.use('/api/auth', authRoutes);       // Login e Perfil
 app.use('/api/admin', adminRoutes);     // Configurações do SaaS (Whitelabel)
 app.use('/api/admin', tenantRoutes);    // Onboarding de tenants (Empresa + Dono + Módulos)
+// Antes de /api/company: o router de company exige o modulo de cada tela e nao conhece estas rotas.
+app.use('/api/company/atendimento-ia', atendimentoIaRoutes); // Tela do dono com a Stella (opus-agents)
 app.use('/api/company', companyRoutes); // Dados Operacionais (Clientes, Produtos)
 app.use('/api/public', publicRoutes);   // Agendamento público por link
+app.use('/api/integracoes/opus', integracoesOpusRoutes); // A Stella lendo agenda/faturamento (chave OPUS_INTEGRACAO_KEY)
 app.use('/api/customer-auth', customerAuthRoutes); // Cadastro/Login do cliente final
 app.use('/api/customer', customerRoutes); // Portal autenticado do cliente final
 
